@@ -34,13 +34,15 @@
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
+  line-height: 1;
 }
 
 .sistemDescripton {
-  margin: 0;
+  margin: -0.75rem 0 0;
   font-size: 0.9rem;
   font-weight: 400;
   color: #555;
+  line-height: 1;
 }
 
 @media (max-width: 600px) {
