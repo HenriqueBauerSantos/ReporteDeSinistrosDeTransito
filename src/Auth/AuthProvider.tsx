@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { parseClaims } from "./parseClaims";
+import { parseClaims, parseUserId } from "./parseClaims";
 
 import type { ReactNode } from "react";
 import type { AuthState } from "./AuthTypes";
@@ -13,26 +13,34 @@ export function AuthProvider({ children }: Props) {
 
     const [auth, setAuth] = useState<AuthState>({
         token: null,
+        userId: null,
         permissions: null
     });
 
-    function login(token: string) {
+    function login(token: string, userId?: string) {
         const permissions = parseClaims(token);
+        const resolvedUserId = userId?.trim() || parseUserId(token);
 
-        setAuth({ token, permissions });
+        setAuth({ token, userId: resolvedUserId, permissions });
         localStorage.setItem("authToken", token);
+        if (resolvedUserId) {
+            localStorage.setItem("authUserId", resolvedUserId);
+        } else {
+            localStorage.removeItem("authUserId");
+        }
     }
 
     function logout() {
         localStorage.removeItem("authToken");
-        setAuth({ token: null, permissions: null });
+        localStorage.removeItem("authUserId");
+        setAuth({ token: null, userId: null, permissions: null });
     }
 
     const isAuthenticated = !!auth.token;
 
     useEffect(() => {
         const token = localStorage.getItem("authToken");
-        if (token) login(token);
+        if (token) login(token, localStorage.getItem("authUserId") ?? undefined);
     }, []);
 
     return (

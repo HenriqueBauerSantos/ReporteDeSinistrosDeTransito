@@ -14,6 +14,7 @@ import { MapaSinistros } from '../localization/MapaSinistros/MapaSinistros';
 import { EstatisticasSinistros } from '../estatisticasSinistros/Index';
 import { MapaGrafico } from '../localization/MapaGrafico/MapaGrafico';
 import { RequirePermission } from '../../Auth/RequirePermission';
+import { Acessos } from '../gestao/Acessos/Index';
 
 export function Body(){
     return(
@@ -29,6 +30,7 @@ export function Body(){
                     <Route path="/estatisticas" element={<RequirePermission claim="Sinistros" action="VI"><EstatisticasSinistros /></RequirePermission>} />
                     <Route path="/mapaSinistros" element={<RequirePermission claim="Sinistros" action="VI"><MapaSinistros /></RequirePermission>} />
                     <Route path="/mapaGrafico" element={<RequirePermission claim="Sinistros" action="VI"><MapaGrafico /></RequirePermission>} />
+                    <Route path="/gestao/acessos" element={<RequirePermission claim="Sinistros" action="MAN"><Acessos /></RequirePermission>} />
                     <Route path="/sinistros/:id" element={<SinistroDetails />}/>
                     <Route path="/sinistros/editar/:id" element={<SinistroEdit />}/>
                     <Route path="/sinistros/editarEnderecoSinistro/:id" element={<SinistroAddressEdit />}/>

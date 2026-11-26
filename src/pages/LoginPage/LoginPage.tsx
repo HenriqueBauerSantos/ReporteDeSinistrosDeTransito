@@ -42,7 +42,7 @@ export function LoginPage() {
                 throw new Error("A API não retornou um token de acesso.");
             }
 
-            login(loginData.accessToken);
+            login(loginData.accessToken, loginData.userToken?.id);
             navigate("/sobre", { replace: true });
         } catch (err: unknown) {
             setErrorMessage(getApiErrorMessage(err, "Erro inesperado. Tente novamente."));

@@ -3,8 +3,9 @@ import type { UserPermissions } from "./AuthTypes";
 
 interface AuthContextValue {
     token: string | null;
+    userId: string | null;
     permissions: UserPermissions | null;
-    login: (token: string) => void;
+    login: (token: string, userId?: string) => void;
     logout: () => void;
     isAuthenticated: boolean;
 }

@@ -11,6 +11,7 @@ export function Navbar() {
   const canAccessMap = permissions?.Sinistros?.includes("VI") ?? false;
   const canAccessStatistics = permissions?.Sinistros?.includes("VI") ?? false;
   const canAccessDeletionRequests = permissions?.Sinistros?.includes("CANEX") ?? false;
+  const canManageAccesses = permissions?.Sinistros?.includes("MAN") ?? false;
 
   function handleLogout() {
     logout();
@@ -64,6 +65,17 @@ export function Navbar() {
                   Solicitações de exclusão
                 </Link>
               )}
+            </div>
+          </div>
+        )}
+
+        {canManageAccesses && (
+          <div className="nav-dropdown">
+            <button type="button" className="nav-button nav-dropdown-trigger">
+              Gestão <span aria-hidden="true">▾</span>
+            </button>
+            <div className="nav-dropdown-menu">
+              <Link to="/gestao/acessos" className="nav-dropdown-item">Acessos</Link>
             </div>
           </div>
         )}

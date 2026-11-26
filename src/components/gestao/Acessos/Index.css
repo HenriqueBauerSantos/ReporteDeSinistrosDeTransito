@@ -1,0 +1,203 @@
+.accesses-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 24px auto;
+    color: #222;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.accesses-page > .page-title {
+    margin: 0 0 20px;
+    color: #1f2937;
+    font-size: 1.8rem;
+}
+
+.accesses-user-list {
+    display: grid;
+    gap: 14px;
+}
+
+.accesses-user-card,
+.accesses-editor {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(16, 24, 40, 0.06);
+}
+
+.accesses-user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.accesses-user-summary {
+    min-width: 0;
+}
+
+.accesses-user-summary h2,
+.accesses-editor h1 {
+    margin: 0 0 8px;
+    color: #1f2937;
+    font-size: 1.2rem;
+}
+
+.accesses-user-summary p {
+    margin: 0;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.accesses-button {
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.accesses-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.accesses-button-primary {
+    flex-shrink: 0;
+    background: #099c41;
+    color: #fff;
+}
+
+.accesses-button-primary:hover:not(:disabled) {
+    background: #087f36;
+}
+
+.accesses-button-secondary {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.accesses-button-secondary:hover:not(:disabled) {
+    background: #d1d5db;
+}
+
+.accesses-editor h1 {
+    margin-bottom: 20px;
+    font-size: 1.45rem;
+}
+
+.accesses-user-details {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 24px;
+}
+
+.accesses-user-details dt {
+    margin-bottom: 3px;
+    color: #4b5563;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.accesses-user-details dd {
+    margin: 0;
+}
+
+.accesses-permissions {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.accesses-permissions legend {
+    padding: 0 6px;
+    font-weight: 700;
+}
+
+.accesses-permission-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.accesses-permission-option input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #099c41;
+    flex: 0 0 auto;
+}
+
+.accesses-session-note {
+    margin: 12px 0 0;
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.accesses-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.accesses-status,
+.accesses-empty {
+    padding: 20px;
+    color: #4b5563;
+    text-align: center;
+}
+
+.accesses-error,
+.accesses-success {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 6px;
+}
+
+.accesses-error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.accesses-error p {
+    margin: 0 0 10px;
+    white-space: pre-line;
+}
+
+.accesses-success {
+    background: #ecfdf3;
+    color: #087f36;
+}
+
+@media (max-width: 600px) {
+    .accesses-page {
+        margin: 14px auto;
+    }
+
+    .accesses-user-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .accesses-button-primary {
+        align-self: flex-start;
+    }
+
+    .accesses-editor-actions {
+        flex-direction: column-reverse;
+    }
+
+    .accesses-editor-actions .accesses-button {
+        width: 100%;
+    }
+}
