@@ -53,6 +53,42 @@ export const SinistroEdit = () => {
     const [loading, setLoading] = useState(true);
 
     const [showVehicleForm, setShowVehicleForm] = useState(false);
+    const [editingVehicleIndex, setEditingVehicleIndex] = useState<number | null>(null);
+
+    const vehicleBeingEdited = editingVehicleIndex === null ? undefined : vehicles[editingVehicleIndex];
+    const personBeingEdited = editingVehicleIndex === null ? undefined : persons[editingVehicleIndex];
+
+    const handleAddVehicle = () => {
+        setEditingVehicleIndex(null);
+        setShowVehicleForm(true);
+    };
+
+    const handleEditVehicle = (index: number) => {
+        setEditingVehicleIndex(index);
+        setShowVehicleForm(true);
+    };
+
+    const handleVehicleSave = (vehicle: Vehicle, person: Person) => {
+        if (editingVehicleIndex === null) {
+            setVehicles((currentVehicles) => [...currentVehicles, vehicle]);
+            setPersons((currentPersons) => [...currentPersons, person]);
+        } else {
+            setVehicles((currentVehicles) => currentVehicles.map(
+                (currentVehicle, index) => index === editingVehicleIndex ? vehicle : currentVehicle,
+            ));
+            setPersons((currentPersons) => currentPersons.map(
+                (currentPerson, index) => index === editingVehicleIndex ? person : currentPerson,
+            ));
+        }
+
+        setEditingVehicleIndex(null);
+        setShowVehicleForm(false);
+    };
+
+    const handleVehicleCancel = () => {
+        setEditingVehicleIndex(null);
+        setShowVehicleForm(false);
+    };
 
     /* Carregar dados existentes do sinistro */
     useEffect(() => {
@@ -212,7 +248,8 @@ export const SinistroEdit = () => {
                         setVehicles(newVehicles);
                         setPersons(newPersons);
                     }}
-                    onAddVehicle={() => setShowVehicleForm(true)}
+                    onAddVehicle={handleAddVehicle}
+                    onEditVehicle={handleEditVehicle}
                 />
 
                 <div className="form-group form-group-wide">
@@ -223,12 +260,10 @@ export const SinistroEdit = () => {
             {/* Modal Vehicle - Portal */}
             {showVehicleForm && (
                 <VehiclePersonModal
-                    onSave={(vehicle, person) => {
-                        setVehicles(prev => [...prev, vehicle]);
-                        setPersons(prev => [...prev, person]);
-                        setShowVehicleForm(false);
-                    }}
-                    onCancel={() => setShowVehicleForm(false)}
+                    initialVehicle={vehicleBeingEdited}
+                    initialPerson={personBeingEdited}
+                    onSave={handleVehicleSave}
+                    onCancel={handleVehicleCancel}
                 />
             )}
         </div>

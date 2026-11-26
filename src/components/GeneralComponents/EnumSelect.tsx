@@ -28,7 +28,6 @@ export function EnumSelect<FormType extends FieldValues, TEnum extends Record<nu
                     valueAsNumber: true,
                     validate: (v) => v !== 0 || `Selecione um valor para ${label.toLowerCase()}`,
                 })}
-                defaultValue={0}
             >
                 {enumValues.map((val) => (
                     <option key={val} value={val}>

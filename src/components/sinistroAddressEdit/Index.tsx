@@ -228,7 +228,7 @@ export const SinistroAddressEdit = () => {
                     />
 
                     {lat && lng && (
-                        <p style={{ paddingLeft: "10px" }}>
+                        <p className="coordinates-readout">
                             Latitude: {lat.toFixed(6)} | Longitude: {lng.toFixed(6)}
                         </p>
                     )}

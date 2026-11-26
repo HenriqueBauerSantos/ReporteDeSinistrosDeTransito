@@ -8,9 +8,16 @@ type VehiclePersonManagerProps = {
     persons: Person[];
     onChange: (vehicles: Vehicle[], persons: Person[]) => void;
     onAddVehicle: () => void;
+    onEditVehicle: (index: number) => void;
 };
 
-export function VehiclePersonManager({ vehicles, persons, onChange, onAddVehicle }: VehiclePersonManagerProps) {
+export function VehiclePersonManager({
+    vehicles,
+    persons,
+    onChange,
+    onAddVehicle,
+    onEditVehicle,
+}: VehiclePersonManagerProps) {
     const handleDelete = (plate: string) => {
         const newVehicles = vehicles.filter(v => v.CarLisencePlate !== plate);
         const newPersons = persons.filter((_, i) => vehicles[i].CarLisencePlate !== plate);
@@ -38,13 +45,23 @@ export function VehiclePersonManager({ vehicles, persons, onChange, onAddVehicle
                                         Placa: {vehicle.CarLisencePlate}
                                     </span>
                                 </div>
-                                <button
-                                    type="button"
-                                    aria-label={`Excluir veículo ${vehicle.CarLisencePlate}`}
-                                    onClick={() => handleDelete(vehicle.CarLisencePlate)}
-                                >
-                                    Excluir
-                                </button>
+                                <div className="vehicle-card-actions">
+                                    <button
+                                        className="vehicle-edit-button"
+                                        type="button"
+                                        aria-label={`Editar veículo ${vehicle.CarLisencePlate}`}
+                                        onClick={() => onEditVehicle(index)}
+                                    >
+                                        Editar
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label={`Excluir veículo ${vehicle.CarLisencePlate}`}
+                                        onClick={() => handleDelete(vehicle.CarLisencePlate)}
+                                    >
+                                        Excluir
+                                    </button>
+                                </div>
                             </div>
 
                             <div className="vehicle-card-details">

@@ -53,7 +53,43 @@ export const SinistroForm = () => {
 
     // Modal Vehicle
     const [showVehicleForm, setShowVehicleForm] = useState(false);
+    const [editingVehicleIndex, setEditingVehicleIndex] = useState<number | null>(null);
     const [apiError, setApiError] = useState<string | null>(null);
+
+    const vehicleBeingEdited = editingVehicleIndex === null ? undefined : vehicles[editingVehicleIndex];
+    const personBeingEdited = editingVehicleIndex === null ? undefined : persons[editingVehicleIndex];
+
+    const handleAddVehicle = () => {
+        setEditingVehicleIndex(null);
+        setShowVehicleForm(true);
+    };
+
+    const handleEditVehicle = (index: number) => {
+        setEditingVehicleIndex(index);
+        setShowVehicleForm(true);
+    };
+
+    const handleVehicleSave = (vehicle: Vehicle, person: Person) => {
+        if (editingVehicleIndex === null) {
+            setVehicles((currentVehicles) => [...currentVehicles, vehicle]);
+            setPersons((currentPersons) => [...currentPersons, person]);
+        } else {
+            setVehicles((currentVehicles) => currentVehicles.map(
+                (currentVehicle, index) => index === editingVehicleIndex ? vehicle : currentVehicle,
+            ));
+            setPersons((currentPersons) => currentPersons.map(
+                (currentPerson, index) => index === editingVehicleIndex ? person : currentPerson,
+            ));
+        }
+
+        setEditingVehicleIndex(null);
+        setShowVehicleForm(false);
+    };
+
+    const handleVehicleCancel = () => {
+        setEditingVehicleIndex(null);
+        setShowVehicleForm(false);
+    };
 
     const handleLocationSelect = (latitude: number, longitude: number) => {
         setLat(latitude);
@@ -223,7 +259,11 @@ export const SinistroForm = () => {
                 <h2 className="sub-title page-title form-section-title">Localização do Sinistro</h2>
                 <div className="form-group form-group-wide">
                     <MapPicker onLocationSelect={handleLocationSelect} />
-                    {lat && lng && <p>Latitude: {lat.toFixed(6)}, Longitude: {lng.toFixed(6)}</p>}
+                    {lat && lng && (
+                        <p className="coordinates-readout">
+                            Latitude: {lat.toFixed(6)}, Longitude: {lng.toFixed(6)}
+                        </p>
+                    )}
                 </div>
 
                 <input type="hidden" {...register("latitude", { valueAsNumber: true, required: true })} />
@@ -242,7 +282,8 @@ export const SinistroForm = () => {
                         setVehicles(newVehicles);
                         setPersons(newPersons);
                     }}
-                    onAddVehicle={() => setShowVehicleForm(true)}
+                    onAddVehicle={handleAddVehicle}
+                    onEditVehicle={handleEditVehicle}
                 />
 
                 <div className="form-group form-group-wide form-submit">
@@ -253,12 +294,10 @@ export const SinistroForm = () => {
             {/* Modal Vehicle - Portal */}
             {showVehicleForm && (
                 <VehiclePersonModal
-                    onSave={(vehicle, person) => {
-                        setVehicles(prev => [...prev, vehicle]);
-                        setPersons(prev => [...prev, person]);
-                        setShowVehicleForm(false);
-                    }}
-                    onCancel={() => setShowVehicleForm(false)}
+                    initialVehicle={vehicleBeingEdited}
+                    initialPerson={personBeingEdited}
+                    onSave={handleVehicleSave}
+                    onCancel={handleVehicleCancel}
                 />
             )}
         </div>

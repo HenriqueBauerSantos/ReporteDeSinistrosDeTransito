@@ -63,6 +63,13 @@
   gap: 4px;
 }
 
+.vehicle-card-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 8px;
+}
+
 .vehicle-person-manager .vehicle-card-title {
   color: #222;
   font-size: 1.05rem;
@@ -89,6 +96,14 @@
 
 .vehicle-person-manager .vehicle-item button:hover {
   background-color: #c9302c;
+}
+
+.vehicle-person-manager .vehicle-item .vehicle-edit-button {
+  background-color: #0275d8;
+}
+
+.vehicle-person-manager .vehicle-item .vehicle-edit-button:hover {
+  background-color: #025aa5;
 }
 
 .vehicle-card-details {

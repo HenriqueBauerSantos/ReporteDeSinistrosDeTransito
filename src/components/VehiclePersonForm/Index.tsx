@@ -32,8 +32,43 @@ type VehicleFormData = {
     personState: string;
 };
 
-export const VehicleForm = ({ onSave, onCancel }: { onSave: (v: Vehicle, p: Person) => void, onCancel: () => void }) => {
-    const { register, handleSubmit, formState: { errors } } = useForm<VehicleFormData>();
+interface VehicleFormProps {
+    onSave: (vehicle: Vehicle, person: Person) => void;
+    onCancel: () => void;
+    initialVehicle?: Vehicle;
+    initialPerson?: Person;
+}
+
+export const VehicleForm = ({
+    onSave,
+    onCancel,
+    initialVehicle,
+    initialPerson,
+}: VehicleFormProps) => {
+    const { register, handleSubmit, formState: { errors } } = useForm<VehicleFormData>({
+        defaultValues: initialVehicle ? {
+            carLisencePlate: initialVehicle.CarLisencePlate,
+            brand: initialVehicle.Brand,
+            model: initialVehicle.Model,
+            manufacturingYear: initialVehicle.ManufacturingYear,
+            color: initialVehicle.Color,
+            typeVehicle: initialVehicle.TypeVehicle,
+            personName: initialPerson?.Name ?? "",
+            personBirdDate: initialPerson?.BirdDate.split("T")[0] ?? "",
+            personGender: initialPerson?.Gender ?? true,
+            personCPF: initialPerson?.CPF ?? "",
+            personRG: initialPerson?.RG ?? "",
+            personCNH: initialPerson?.CNH ?? "",
+            personPhone: initialPerson?.Phone ?? "",
+            personRoad: initialPerson?.Address.Road ?? "",
+            personNumber: initialPerson?.Address.Number ?? "",
+            personAddressComplement: initialPerson?.Address.Complement ?? "",
+            personCep: initialPerson?.Address.Cep ?? "",
+            personDistrict: initialPerson?.Address.District ?? "",
+            personCity: initialPerson?.Address.City ?? "",
+            personState: initialPerson?.Address.State ?? "",
+        } : undefined,
+    });
     const currentYear = new Date().getFullYear();
     const manufacturingYears = Array.from(
         { length: currentYear - 1900 + 1 },
@@ -42,7 +77,7 @@ export const VehicleForm = ({ onSave, onCancel }: { onSave: (v: Vehicle, p: Pers
 
     const onSubmit: SubmitHandler<VehicleFormData> = async (data) => {
         const vehicle = new Vehicle(
-            uuidv4(),
+            initialVehicle?.id ?? uuidv4(),
             data.carLisencePlate,
             data.brand,
             data.model,
@@ -52,7 +87,7 @@ export const VehicleForm = ({ onSave, onCancel }: { onSave: (v: Vehicle, p: Pers
         );
 
         const personAddress = new Address(
-            uuidv4(),
+            initialPerson?.Address.Id ?? uuidv4(),
             data.personRoad,
             data.personNumber,
             data.personAddressComplement,
@@ -63,7 +98,7 @@ export const VehicleForm = ({ onSave, onCancel }: { onSave: (v: Vehicle, p: Pers
         );
 
         const person = new Person(
-            generateGuid(),
+            initialPerson?.Id ?? generateGuid(),
             data.personName,
             data.personBirdDate,
             data.personGender,
@@ -79,7 +114,7 @@ export const VehicleForm = ({ onSave, onCancel }: { onSave: (v: Vehicle, p: Pers
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="app-container sinistro-form-layout">
-            <h3>Adicionar Veículo</h3>
+            <h3>{initialVehicle ? "Editar Veículo" : "Adicionar Veículo"}</h3>
 
             <div className="form-group">
                 <label>Placa</label>
@@ -269,7 +304,7 @@ export const VehicleForm = ({ onSave, onCancel }: { onSave: (v: Vehicle, p: Pers
             </div>
 
             <div className="form-actions form-group-wide">
-                <button type="submit">Salvar Veículo</button>
+                <button type="submit">{initialVehicle ? "Salvar Alterações" : "Salvar Veículo"}</button>
                 <button type="button" onClick={onCancel}>Cancelar</button>
             </div>
         </form>

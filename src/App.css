@@ -148,6 +148,7 @@ textarea {
   max-width: 1200px;
   height: auto;
   min-width: 0;
+  padding: 16px;
 }
 
 .sinistro-form-layout > h2,
@@ -212,6 +213,10 @@ textarea {
   resize: vertical;
 }
 
+.sinistro-form-layout .coordinates-readout {
+  text-align: center;
+}
+
 .sinistro-form-layout > .form-submit {
   max-width: 280px;
   justify-self: center;
@@ -228,6 +233,10 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .sinistro-form-layout {
+    padding: 12px;
+  }
+
   .sinistro-form-layout > .form-group-complement {
     grid-column: span 1;
   }
