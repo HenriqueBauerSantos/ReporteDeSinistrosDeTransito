@@ -1,5 +1,6 @@
 import './Index.css'
 import { Navbar } from './Navbar/Index.tsx'
+import logo from '../../assets/img/InfoTrânsitoLogo.png'
 
 export function Header() {
     return (
@@ -8,8 +9,8 @@ export function Header() {
                 <div className='title'>
                     <img
                         className="logo"
-                        src="/src/assets/img/InfoTrânsitoLogo.png"
-                        alt="Logo InfoTânsito"
+                        src={logo}
+                        alt="Logo InfoTrânsito"
                     />
                     <div className='nameText'>
                         <h1 className='sitemTitle'>InfoTrânsito</h1>
