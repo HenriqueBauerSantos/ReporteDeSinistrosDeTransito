@@ -2,7 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngBounds } from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { DEFAULT_MAP_CENTER } from "../../../config/mapConfig";
+import {
+    DEFAULT_MAP_CENTER,
+    OSM_TILE_ATTRIBUTION,
+    OSM_TILE_URL,
+} from "../../../config/mapConfig";
 import {
     type MapaBounds,
     type SinistroMapaFilters,
@@ -54,8 +58,8 @@ export function MapaSinistros() {
                     className="sinistros-map"
                 >
                     <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        attribution={OSM_TILE_ATTRIBUTION}
+                        url={OSM_TILE_URL}
                     />
                     <ViewportTracker onBoundsChange={handleBoundsChange} />
                     {sinistros.map((sinistro) => (

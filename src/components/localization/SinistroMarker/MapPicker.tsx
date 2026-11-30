@@ -2,7 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from "react-leaflet";
 import type { LeafletMouseEvent } from "leaflet";
 import L from "leaflet";
-import { DEFAULT_MAP_CENTER } from "../../../config/mapConfig";
+import {
+  DEFAULT_MAP_CENTER,
+  OSM_TILE_ATTRIBUTION,
+  OSM_TILE_URL,
+} from "../../../config/mapConfig";
 import "leaflet/dist/leaflet.css";
 import "./Style.css";
 
@@ -81,8 +85,8 @@ export function MapPicker({
         className="map-container"
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution={OSM_TILE_ATTRIBUTION}
+          url={OSM_TILE_URL}
         />
         <LocationMarker
           onLocationSelect={onLocationSelect}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { OSM_TILE_ATTRIBUTION, OSM_TILE_URL } from "../../../config/mapConfig";
 import "./Style.css";
 
 type MapViewerProps = {
@@ -62,8 +63,8 @@ export function SinistroMapViewer({
                 className="map-container"
             >
                 <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution={OSM_TILE_ATTRIBUTION}
+                    url={OSM_TILE_URL}
                 />
 
                 {/* Mantém o marcador fixo */}
