@@ -16,6 +16,7 @@ export function AuthProvider({ children }: Props) {
         userId: null,
         permissions: null
     });
+    const [loading, setLoading] = useState(true);
 
     function login(token: string, userId?: string) {
         const permissions = parseClaims(token);
@@ -41,11 +42,13 @@ export function AuthProvider({ children }: Props) {
     useEffect(() => {
         const token = localStorage.getItem("authToken");
         if (token) login(token, localStorage.getItem("authUserId") ?? undefined);
+        setLoading(false);
     }, []);
 
     return (
         <AuthContext.Provider value={{
             ...auth,
+            loading,
             login,
             logout,
             isAuthenticated,

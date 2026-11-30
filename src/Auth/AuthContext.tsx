@@ -5,6 +5,7 @@ interface AuthContextValue {
     token: string | null;
     userId: string | null;
     permissions: UserPermissions | null;
+    loading: boolean;
     login: (token: string, userId?: string) => void;
     logout: () => void;
     isAuthenticated: boolean;

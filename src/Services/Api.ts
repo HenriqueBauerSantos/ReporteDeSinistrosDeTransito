@@ -74,7 +74,7 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
 }
 
 export const Api = axios.create({
-    baseURL: "https://localhost:7097",
+    baseURL: import.meta.env.VITE_API_URL,
     headers: {
         "Content-Type": "application/json",
     },
