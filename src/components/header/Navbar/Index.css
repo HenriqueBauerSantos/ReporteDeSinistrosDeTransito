@@ -13,6 +13,9 @@
 /* Container dos botões da esquerda */
 .nav-left {
   display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   gap: 20px;
 }
@@ -69,6 +72,8 @@
 /* Container do login à direita */
 .nav-right {
   display: flex;
+  flex: 0 0 auto;
+  align-self: flex-start;
   align-items: center;
 }
 
@@ -144,14 +149,13 @@
 
 @media (max-width: 700px) {
   .navbar {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: flex-start;
     gap: 8px;
     padding: 8px 10px;
   }
 
   .nav-left {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
     gap: 4px;
   }
 
@@ -161,7 +165,7 @@
   }
 
   .nav-right {
-    margin-left: auto;
+    margin-left: 0;
   }
 
   .login-button,
