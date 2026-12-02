@@ -9,9 +9,10 @@ import {
 } from "../../../config/mapConfig";
 import {
     type MapaBounds,
+    type SinistroMapa,
     type SinistroMapaFilters,
 } from "../../../Services/SinistroMapaService";
-import { useMapaSinistros } from "../../../hooks/useMapaSinistros";
+import { useMapaSinistros } from "../../../hooks/useMapaSinistros.ts";
 import { FiltrosMapa } from "../MapaSinistros/FiltrosMapa";
 import { groupSinistrosIntoHexagons } from "./hexagonalGrid";
 import "./MapaGrafico.css";
@@ -63,12 +64,20 @@ function getCellColor(count: number, maxCount: number) {
 export function MapaGrafico() {
     const [filters, setFilters] = useState<SinistroMapaFilters>({});
     const [zoom, setZoom] = useState(13);
-    const { sinistros, loading, hasLoaded, error, setBounds } = useMapaSinistros(filters);
+    const { sinistros, loading, hasLoaded, error, bounds, setBounds } = useMapaSinistros(filters);
     const handleBoundsChange = useCallback((bounds: MapaBounds) => setBounds(bounds), [setBounds]);
     const handleZoomChange = useCallback((currentZoom: number) => setZoom(currentZoom), []);
+    const visibleSinistros = useMemo(
+        () => sinistros.filter((sinistro: SinistroMapa) => bounds
+            && sinistro.latitude >= bounds.minLatitude
+            && sinistro.latitude <= bounds.maxLatitude
+            && sinistro.longitude >= bounds.minLongitude
+            && sinistro.longitude <= bounds.maxLongitude),
+        [bounds, sinistros],
+    );
     const cells = useMemo(
-        () => groupSinistrosIntoHexagons(sinistros, zoom),
-        [sinistros, zoom],
+        () => groupSinistrosIntoHexagons(visibleSinistros, zoom),
+        [visibleSinistros, zoom],
     );
     const maxCellCount = cells.reduce((max, cell) => Math.max(max, cell.count), 1);
 
@@ -126,12 +135,12 @@ export function MapaGrafico() {
             <div className="sinistros-map-status" role="status" aria-live="polite">
                 {loading && <p>Carregando sinistros desta área...</p>}
                 {error && <p className="sinistros-map-error">{error}</p>}
-                {!loading && hasLoaded && !error && sinistros.length === 0 && (
+                {!loading && hasLoaded && !error && visibleSinistros.length === 0 && (
                     <p>Nenhum sinistro localizado nesta área com os filtros selecionados.</p>
                 )}
-                {!loading && hasLoaded && !error && sinistros.length > 0 && (
+                {!loading && hasLoaded && !error && visibleSinistros.length > 0 && (
                     <p>
-                        {sinistros.length} sinistro(s) agrupado(s) em {cells.length} célula(s) nesta área.
+                        {visibleSinistros.length} sinistro(s) agrupado(s) em {cells.length} célula(s) nesta área.
                     </p>
                 )}
             </div>

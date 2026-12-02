@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngBounds } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -43,8 +43,16 @@ function ViewportTracker({ onBoundsChange }: { onBoundsChange: (bounds: MapaBoun
 
 export function MapaSinistros() {
     const [filters, setFilters] = useState<SinistroMapaFilters>({});
-    const { sinistros, loading, hasLoaded, error, setBounds } = useMapaSinistros(filters);
+    const { sinistros, loading, hasLoaded, error, bounds, setBounds } = useMapaSinistros(filters);
     const handleBoundsChange = useCallback((bounds: MapaBounds) => setBounds(bounds), [setBounds]);
+    const visibleSinistros = useMemo(
+        () => sinistros.filter((sinistro) => bounds
+            && sinistro.latitude >= bounds.minLatitude
+            && sinistro.latitude <= bounds.maxLatitude
+            && sinistro.longitude >= bounds.minLongitude
+            && sinistro.longitude <= bounds.maxLongitude),
+        [bounds, sinistros],
+    );
 
     return (
         <main className="sinistros-map-page">
@@ -70,11 +78,11 @@ export function MapaSinistros() {
             <div className="sinistros-map-status" role="status" aria-live="polite">
                 {loading && <p>Carregando sinistros desta área...</p>}
                 {error && <p className="sinistros-map-error">{error}</p>}
-                {!loading && hasLoaded && !error && sinistros.length === 0 && (
+                {!loading && hasLoaded && !error && visibleSinistros.length === 0 && (
                     <p>Nenhum sinistro localizado nesta área com os filtros selecionados.</p>
                 )}
-                {!loading && hasLoaded && !error && sinistros.length > 0 && (
-                    <p>{sinistros.length} sinistro(s) exibido(s) nesta área.</p>
+                {!loading && hasLoaded && !error && visibleSinistros.length > 0 && (
+                    <p>{visibleSinistros.length} sinistro(s) exibido(s) nesta área.</p>
                 )}
             </div>
         </main>
