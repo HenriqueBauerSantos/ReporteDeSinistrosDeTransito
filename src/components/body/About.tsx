@@ -9,7 +9,7 @@ export function About(){
                 O <strong>InfoTrânsito</strong> é um sistema online desenvolvido para facilitar o
                 <strong> registro de sinistros de trânsito</strong>.
                 Ele permite que motoristas, empresas e cidadãos comuniquem rapidamente às autoridades competentes
-                a ocorrência de acidentes que não resultaram em feridos.
+                a ocorrência de sinistros que não resultaram em feridos.
             </p>
 
             <p>
@@ -24,7 +24,7 @@ export function About(){
                 </li>
                 <li>
                     <strong>Geração de dados para prevenção:</strong> Cada registro enviado contribui para a
-                    construção de um <strong>banco de dados atualizado</strong> sobre os acidentes que ocorrem
+                    construção de um <strong>banco de dados atualizado</strong> sobre os sinistros que ocorrem
                     na cidade ou região. Essas informações permitem que as autoridades de trânsito identifiquem
                     padrões, pontos críticos e causas frequentes, possibilitando o desenvolvimento de
                     <strong> ações preventivas e de melhoria da segurança viária</strong>.

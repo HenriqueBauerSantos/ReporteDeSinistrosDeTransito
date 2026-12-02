@@ -84,11 +84,11 @@ export function Navbar() {
       <div className="nav-right">
         {isAuthenticated ? (
           <button onClick={handleLogout} className="logout-button">
-            Logout
+            Sair
           </button>
         ) : (
           <Link to="/login" className="login-button">
-            Login
+            Entrar
           </Link>
         )}
       </div>
