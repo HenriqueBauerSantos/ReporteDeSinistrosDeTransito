@@ -80,8 +80,8 @@ export function RegisterPage() {
                 <form onSubmit={handleSubmit}>
                     <input
                         type="text"
-                        placeholder="Nome do usuário"
-                        aria-label="Nome do usuário"
+                        placeholder="Nome completo"
+                        aria-label="Nome completo"
                         autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
