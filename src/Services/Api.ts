@@ -1,4 +1,5 @@
 import axios from "axios";
+import { translateApiMessage } from "../localization/translateApiMessage";
 
 export type CustomResponse<T> =
     | { success: true; data: T; message?: string }
@@ -63,14 +64,14 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
     const body = axios.isAxiosError(error) ? error.response?.data : error;
     const bodyMessages = getErrorBodyMessages(body);
     if (bodyMessages.length > 0) {
-        return [...new Set(bodyMessages)].join("\n");
+        return translateApiMessage([...new Set(bodyMessages)].join("\n"));
     }
 
-    if (typeof body === "string" && body.trim()) return body.trim();
-    if (axios.isAxiosError(error) && error.message) return error.message;
-    if (error instanceof Error && error.message) return error.message;
+    if (typeof body === "string" && body.trim()) return translateApiMessage(body.trim());
+    if (axios.isAxiosError(error) && error.message) return translateApiMessage(error.message);
+    if (error instanceof Error && error.message) return translateApiMessage(error.message);
 
-    return fallback;
+    return translateApiMessage(fallback);
 }
 
 export const Api = axios.create({
