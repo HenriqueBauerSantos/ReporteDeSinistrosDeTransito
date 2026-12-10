@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useState } from "react";
-import './Index.css';
+import "./Index.css";
+import "./FormLayout.css";
 import { Person } from "../../model/Person";
 import { Vehicle } from "../../model/Vehicle";
 import { Accident } from "../../model/Accident";
@@ -149,145 +150,209 @@ export const SinistroForm = () => {
 
     return (
         <div className="sinistro-Form-component">
-            <form className="app-container sinistro-form-layout" onSubmit={handleSubmit(onSubmit)}>
-                <h2 className="sub-title page-title form-section-title">Dados do sinistro</h2>
-                {apiError && <p role="alert">{apiError}</p>}
+            <form className="app-container sinistro-form-layout sinistro-create-form" onSubmit={handleSubmit(onSubmit)}>
+                <header className="sinistro-form-heading">
+                    <span className="sinistro-form-eyebrow">Novo registro</span>
+                    <h1>Registrar sinistro</h1>
+                    <p>Preencha os dados do ocorrido e marque o local no mapa.</p>
+                </header>
 
-                <div className="form-group">
-                    <label>Data:</label>
-                    <input type="date" {...register("date", { required: true })} />
-                    {errors.date && <span style={{ color: "red" }}>Data é obrigatória</span>}
-                </div>
+                {apiError && <p className="sinistro-form-error" role="alert">{apiError}</p>}
 
-                <div className="form-group">
-                    <label>Alguém ferido:</label>
-                    <select {...register("injuredPeople", { setValueAs: (v) => v === "true" })}>
-                        <option value="false">Não</option>
-                        <option value="true">Sim</option>
-                    </select>
-                </div>
+                <section className="sinistro-form-section" aria-labelledby="create-accident-details">
+                    <div className="sinistro-form-section-heading">
+                        <span className="sinistro-form-step" aria-hidden="true">1</span>
+                        <div>
+                            <h2 id="create-accident-details">Dados do sinistro</h2>
+                            <p>Informe quando ocorreu e as condições da via.</p>
+                        </div>
+                    </div>
+                    <div className="sinistro-form-fields">
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Data:</label>
+                            <input type="date" {...register("date", { required: true })} />
+                            {errors.date && <span className="field-error">Data é obrigatória</span>}
+                        </div>
 
-                <EnumSelect<SinistroFormData, typeof SinistroType>
-                    label="Tipo de Sinistro"
-                    enumObj={SinistroType}
-                    enumLabels={SinistroTypeLabel}
-                    fieldName="sinistroType"
-                    register={register}
-                    errors={errors} />
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Alguém ferido:</label>
+                            <select {...register("injuredPeople", { setValueAs: (v) => v === "true" })}>
+                                <option value="false">Não</option>
+                                <option value="true">Sim</option>
+                            </select>
+                        </div>
 
-                <EnumSelect<SinistroFormData, typeof RoadPavementType>
-                    label="Pavimento"
-                    enumObj={RoadPavementType}
-                    enumLabels={RoadPavementTypeLabel}
-                    fieldName="roadPavementType"
-                    register={register}
-                    errors={errors} />
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof SinistroType>
+                                label="Tipo de Sinistro"
+                                enumObj={SinistroType}
+                                enumLabels={SinistroTypeLabel}
+                                fieldName="sinistroType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
 
-                <EnumSelect<SinistroFormData, typeof RoadType>
-                    label="Tipo de Via"
-                    enumObj={RoadType}
-                    enumLabels={RoadTypeLabel}
-                    fieldName="roadType"
-                    register={register}
-                    errors={errors} />
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof RoadPavementType>
+                                label="Pavimento"
+                                enumObj={RoadPavementType}
+                                enumLabels={RoadPavementTypeLabel}
+                                fieldName="roadPavementType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
 
-                <EnumSelect<SinistroFormData, typeof GroundType>
-                    label="Terreno"
-                    enumObj={GroundType}
-                    enumLabels={GroundTypeLabel}
-                    fieldName="groundType"
-                    register={register}
-                    errors={errors} />
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof RoadType>
+                                label="Tipo de Via"
+                                enumObj={RoadType}
+                                enumLabels={RoadTypeLabel}
+                                fieldName="roadType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
 
-                <EnumSelect<SinistroFormData, typeof Weather>
-                    label="Clima"
-                    enumObj={Weather}
-                    enumLabels={WeatherLabel}
-                    fieldName="weather"
-                    register={register}
-                    errors={errors} />
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof GroundType>
+                                label="Terreno"
+                                enumObj={GroundType}
+                                enumLabels={GroundTypeLabel}
+                                fieldName="groundType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
 
-                <h3 className="sub-title page-title form-section-title">Endereço do Sinistro</h3>
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof Weather>
+                                label="Clima"
+                                enumObj={Weather}
+                                enumLabels={WeatherLabel}
+                                fieldName="weather"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
+                    </div>
+                </section>
 
-                <div className="form-group">
-                    <label>Rua:</label>
-                    <input type="text" {...register("accidentRoad", { required: true })} />
-                    {errors.accidentRoad && <span style={{ color: "red" }}>Rua do sinistro é obrigatória</span>}
-                </div>
+                <section className="sinistro-form-section" aria-labelledby="create-accident-address">
+                    <div className="sinistro-form-section-heading">
+                        <span className="sinistro-form-step" aria-hidden="true">2</span>
+                        <div>
+                            <h2 id="create-accident-address">Endereço do sinistro</h2>
+                            <p>Preencha o endereço onde o ocorrido aconteceu.</p>
+                        </div>
+                    </div>
+                    <div className="sinistro-form-fields">
+                        <div className="form-group sinistro-field-span-6">
+                            <label>Rua:</label>
+                            <input type="text" {...register("accidentRoad", { required: true })} />
+                            {errors.accidentRoad && <span className="field-error">Rua do sinistro é obrigatória</span>}
+                        </div>
 
-                <div className="form-group">
-                    <label>Número:</label>
-                    <input type="text" {...register("accidentNumber", { required: true })} />
-                    {errors.accidentNumber && <span style={{ color: "red" }}>Número do endereço é obrigatória</span>}
-                </div>
+                        <div className="form-group sinistro-field-span-2">
+                            <label>Número:</label>
+                            <input type="text" {...register("accidentNumber", { required: true })} />
+                            {errors.accidentNumber && <span className="field-error">Número do endereço é obrigatório</span>}
+                        </div>
 
-                <div className="form-group">
-                    <label>CEP:</label>
-                    <input type="text" {...register("accidentCep", { required: true, minLength: 8 })} />
-                    {errors.accidentCep?.type === 'required' && <span style={{ color: "red" }}>CEP é obrigatório</span>}
-                    {errors.accidentCep?.type === 'minLength' && <span style={{ color: "red" }}>CEP deve ter 8 caracteres</span>}
-                </div>
+                        <div className="form-group sinistro-field-span-4">
+                            <label>CEP:</label>
+                            <input type="text" {...register("accidentCep", { required: true, minLength: 8 })} />
+                            {errors.accidentCep?.type === "required" && <span className="field-error">CEP é obrigatório</span>}
+                            {errors.accidentCep?.type === "minLength" && <span className="field-error">CEP deve ter 8 caracteres</span>}
+                        </div>
 
-                <div className="form-group">
-                    <label>Bairro:</label>
-                    <input type="text" {...register("accidentDistrict", { required: true })} />
-                    {errors.accidentDistrict && <span style={{ color: "red" }}>Bairro é obrigatório</span>}
-                </div>
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Bairro:</label>
+                            <input type="text" {...register("accidentDistrict", { required: true })} />
+                            {errors.accidentDistrict && <span className="field-error">Bairro é obrigatório</span>}
+                        </div>
 
-                <div className="form-group">
-                    <label>Cidade:</label>
-                    <input type="text" {...register("accidentCity", { required: true })} />
-                    {errors.accidentCity && <span style={{ color: "red" }}>Cidade é obrigatória</span>}
-                </div>
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Cidade:</label>
+                            <input type="text" {...register("accidentCity", { required: true })} />
+                            {errors.accidentCity && <span className="field-error">Cidade é obrigatória</span>}
+                        </div>
 
-                <div className="form-group">
-                    <label>Estado:</label>
-                    <input type="text" {...register("accidentState", { required: true })} />
-                    {errors.accidentState && <span style={{ color: "red" }}>Estado é obrigatório</span>}
-                </div>
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Estado:</label>
+                            <input type="text" {...register("accidentState", { required: true })} />
+                            {errors.accidentState && <span className="field-error">Estado é obrigatório</span>}
+                        </div>
 
-                <div className="form-group form-group-complement">
-                    <label>Complemento:</label>
-                    <textarea
-                        className="address-complement-input"
-                        rows={1}
-                        {...register("accidentAddressComplement")}
-                        placeholder="Complemento"
+                        <div className="form-group sinistro-field-span-12">
+                            <label>Complemento:</label>
+                            <input
+                                type="text"
+                                {...register("accidentAddressComplement")}
+                                placeholder="Apartamento, referência ou outro complemento"
+                            />
+                        </div>
+                    </div>
+                </section>
+
+                <section className="sinistro-form-section" aria-labelledby="create-accident-location">
+                    <div className="sinistro-form-section-heading">
+                        <span className="sinistro-form-step" aria-hidden="true">3</span>
+                        <div>
+                            <h2 id="create-accident-location">Localização</h2>
+                            <p>Selecione no mapa o ponto aproximado do sinistro.</p>
+                        </div>
+                    </div>
+                    <div className="sinistro-form-map">
+                        <MapPicker onLocationSelect={handleLocationSelect} />
+                        {lat !== null && lng !== null ? (
+                            <p className="coordinates-readout">
+                                Latitude: {lat.toFixed(6)}, Longitude: {lng.toFixed(6)}
+                            </p>
+                        ) : (
+                            <p className="sinistro-form-hint">Clique no mapa para marcar o local.</p>
+                        )}
+                    </div>
+                    <input type="hidden" {...register("latitude", { valueAsNumber: true, required: true })} />
+                    <input type="hidden" {...register("longitude", { valueAsNumber: true })} />
+                </section>
+
+                <section className="sinistro-form-section" aria-labelledby="create-accident-description">
+                    <div className="sinistro-form-section-heading">
+                        <span className="sinistro-form-step" aria-hidden="true">4</span>
+                        <div>
+                            <h2 id="create-accident-description">Descrição</h2>
+                            <p>Conte brevemente como o sinistro aconteceu.</p>
+                        </div>
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="accident-description">Descrição do sinistro:</label>
+                        <textarea
+                            id="accident-description"
+                            rows={4}
+                            placeholder="Descreva as circunstâncias e outros detalhes relevantes."
+                            {...register("accidentDescription", { required: true })}
+                        />
+                        {errors.accidentDescription && <span className="field-error">A descrição é obrigatória</span>}
+                    </div>
+                </section>
+
+                <div className="sinistro-form-section sinistro-form-vehicles">
+                    <VehiclePersonManager
+                        vehicles={vehicles}
+                        persons={persons}
+                        onChange={(newVehicles, newPersons) => {
+                            setVehicles(newVehicles);
+                            setPersons(newPersons);
+                        }}
+                        onAddVehicle={handleAddVehicle}
+                        onEditVehicle={handleEditVehicle}
                     />
                 </div>
 
-                <h2 className="sub-title page-title form-section-title">Localização do Sinistro</h2>
-                <div className="form-group form-group-wide">
-                    <MapPicker onLocationSelect={handleLocationSelect} />
-                    {lat && lng && (
-                        <p className="coordinates-readout">
-                            Latitude: {lat.toFixed(6)}, Longitude: {lng.toFixed(6)}
-                        </p>
-                    )}
-                </div>
-
-                <input type="hidden" {...register("latitude", { valueAsNumber: true, required: true })} />
-                <input type="hidden" {...register("longitude", { valueAsNumber: true })} />
-
-                <div className="form-group form-group-wide form-group-description">
-                    <label>Descrição do Sinistro:</label>
-                    <textarea {...register("accidentDescription", { required: true })} />
-                </div>
-
-                {/* Vehicle Manager */}
-                <VehiclePersonManager
-                    vehicles={vehicles}
-                    persons={persons}
-                    onChange={(newVehicles, newPersons) => {
-                        setVehicles(newVehicles);
-                        setPersons(newPersons);
-                    }}
-                    onAddVehicle={handleAddVehicle}
-                    onEditVehicle={handleEditVehicle}
-                />
-
-                <div className="form-group form-group-wide form-submit">
-                    <button type="submit">Cadastrar Sinistro</button>
+                <div className="sinistro-form-actions">
+                    <button type="submit">Cadastrar sinistro</button>
                 </div>
             </form>
 

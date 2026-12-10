@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useParams, useNavigate } from "react-router-dom";
 import "./Index.css";
+import "../sinistroForm/FormLayout.css";
 import { Person } from "../../model/Person";
 import { Vehicle } from "../../model/Vehicle";
 import { Accident } from "../../model/Accident";
@@ -176,84 +177,120 @@ export const SinistroEdit = () => {
                 </div>
             </div>
 
-            <form className="sinistro-form-layout" onSubmit={handleSubmit(onSubmit)}>
-                <div className="form-group">
-                    <label>Data:</label>
-                    <input type="date" {...register("date", { required: true })} />
-                    {errors.date && <span style={{ color: "red" }}>Data é obrigatória</span>}
+            <form className="sinistro-form-layout sinistro-edit-form" onSubmit={handleSubmit(onSubmit)}>
+                <section className="sinistro-form-section" aria-labelledby="edit-accident-details">
+                    <div className="sinistro-form-section-heading">
+                        <span className="sinistro-form-step" aria-hidden="true">1</span>
+                        <div>
+                            <h2 id="edit-accident-details">Dados do sinistro</h2>
+                            <p>Revise a data e as condições em que o ocorrido aconteceu.</p>
+                        </div>
+                    </div>
+                    <div className="sinistro-form-fields">
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Data:</label>
+                            <input type="date" {...register("date", { required: true })} />
+                            {errors.date && <span className="field-error">Data é obrigatória</span>}
+                        </div>
+
+                        <div className="form-group sinistro-field-span-4">
+                            <label>Feridos:</label>
+                            <select {...register("injuredPeople", { required: true })}>
+                                <option value="false">Não</option>
+                                <option value="true">Sim</option>
+                            </select>
+                        </div>
+
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof SinistroType>
+                                label="Tipo de Sinistro"
+                                enumObj={SinistroType}
+                                enumLabels={SinistroTypeLabel}
+                                fieldName="sinistroType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
+
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof RoadPavementType>
+                                label="Pavimento"
+                                enumObj={RoadPavementType}
+                                enumLabels={RoadPavementTypeLabel}
+                                fieldName="roadPavementType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
+
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof RoadType>
+                                label="Tipo de Via"
+                                enumObj={RoadType}
+                                enumLabels={RoadTypeLabel}
+                                fieldName="roadType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
+
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof GroundType>
+                                label="Terreno"
+                                enumObj={GroundType}
+                                enumLabels={GroundTypeLabel}
+                                fieldName="groundType"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
+
+                        <div className="sinistro-field-span-4">
+                            <EnumSelect<SinistroFormData, typeof Weather>
+                                label="Clima"
+                                enumObj={Weather}
+                                enumLabels={WeatherLabel}
+                                fieldName="weather"
+                                register={register}
+                                errors={errors}
+                            />
+                        </div>
+                    </div>
+                </section>
+
+                <section className="sinistro-form-section" aria-labelledby="edit-accident-description">
+                    <div className="sinistro-form-section-heading">
+                        <span className="sinistro-form-step" aria-hidden="true">2</span>
+                        <div>
+                            <h2 id="edit-accident-description">Descrição</h2>
+                            <p>Atualize os detalhes relevantes do sinistro.</p>
+                        </div>
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="edit-accident-description-input">Descrição:</label>
+                        <textarea
+                            id="edit-accident-description-input"
+                            rows={4}
+                            {...register("accidentDescription", { required: true })}
+                        />
+                    </div>
+                </section>
+
+                <div className="sinistro-form-section sinistro-form-vehicles">
+                    <VehiclePersonManager
+                        vehicles={vehicles}
+                        persons={persons}
+                        onChange={(newVehicles, newPersons) => {
+                            setVehicles(newVehicles);
+                            setPersons(newPersons);
+                        }}
+                        onAddVehicle={handleAddVehicle}
+                        onEditVehicle={handleEditVehicle}
+                    />
                 </div>
 
-                <div className="form-group">
-                    <label>Feridos:</label>
-                    <select {...register("injuredPeople", { required: true })}>
-                        <option value="false">Não</option>
-                        <option value="true">Sim</option>
-                    </select>
-                </div>
-
-                <EnumSelect<SinistroFormData, typeof SinistroType>
-                    label="Tipo de Sinistro"
-                    enumObj={SinistroType}
-                    enumLabels={SinistroTypeLabel}
-                    fieldName="sinistroType"
-                    register={register}
-                    errors={errors}
-                />
-
-                <EnumSelect<SinistroFormData, typeof RoadPavementType>
-                    label="Pavimento"
-                    enumObj={RoadPavementType}
-                    enumLabels={RoadPavementTypeLabel}
-                    fieldName="roadPavementType"
-                    register={register}
-                    errors={errors}
-                />
-
-                <EnumSelect<SinistroFormData, typeof RoadType>
-                    label="Tipo de Via"
-                    enumObj={RoadType}
-                    enumLabels={RoadTypeLabel}
-                    fieldName="roadType"
-                    register={register}
-                    errors={errors}
-                />
-
-                <EnumSelect<SinistroFormData, typeof GroundType>
-                    label="Terreno"
-                    enumObj={GroundType}
-                    enumLabels={GroundTypeLabel}
-                    fieldName="groundType"
-                    register={register}
-                    errors={errors}
-                />
-
-                <EnumSelect<SinistroFormData, typeof Weather>
-                    label="Clima"
-                    enumObj={Weather}
-                    enumLabels={WeatherLabel}
-                    fieldName="weather"
-                    register={register}
-                    errors={errors}
-                />
-
-                <div className="form-group form-group-wide">
-                    <label>Descrição:</label>
-                    <textarea {...register("accidentDescription", { required: true })} />
-                </div>
-
-                <VehiclePersonManager
-                    vehicles={vehicles}
-                    persons={persons}
-                    onChange={(newVehicles, newPersons) => {
-                        setVehicles(newVehicles);
-                        setPersons(newPersons);
-                    }}
-                    onAddVehicle={handleAddVehicle}
-                    onEditVehicle={handleEditVehicle}
-                />
-
-                <div className="form-group form-group-wide">
-                    <button type="submit">Salvar Alterações</button>
+                <div className="sinistro-form-actions">
+                    <button type="submit">Salvar alterações</button>
                 </div>
             </form>
 
