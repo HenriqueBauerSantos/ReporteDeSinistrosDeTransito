@@ -1,0 +1,320 @@
+.sinistro-Form-component {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sinistro-form-layout.sinistro-create-form,
+.sinistro-form-layout.sinistro-edit-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+}
+
+.sinistro-form-heading {
+  padding: 8px 4px 4px;
+}
+
+.sinistro-form-eyebrow {
+  display: block;
+  padding: 0;
+  color: #16834a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sinistro-form-heading h1 {
+  margin: 6px 0;
+  color: #123b5d;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.sinistro-form-heading p,
+.sinistro-form-section-heading p {
+  margin: 0;
+  color: #607080;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.sinistro-form-section {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e0e8ed;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(20, 52, 75, 0.06);
+}
+
+.sinistro-form-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.sinistro-form-step {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f6ee;
+  color: #087c3a;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sinistro-form-layout.sinistro-create-form .sinistro-form-section-heading h2,
+.sinistro-form-layout.sinistro-edit-form .sinistro-form-section-heading h2 {
+  margin: 2px 0 5px;
+  padding: 0;
+  color: #123b5d;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.sinistro-form-fields {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px 16px;
+}
+
+.sinistro-field-span-2 {
+  grid-column: span 2;
+}
+
+.sinistro-field-span-4 {
+  grid-column: span 4;
+}
+
+.sinistro-field-span-6 {
+  grid-column: span 6;
+}
+
+.sinistro-field-span-8 {
+  grid-column: span 8;
+}
+
+.sinistro-field-span-12 {
+  grid-column: 1 / -1;
+}
+
+.sinistro-form-layout.sinistro-create-form .form-group,
+.sinistro-form-layout.sinistro-edit-form .form-group {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.sinistro-form-layout.sinistro-create-form .form-group label,
+.sinistro-form-layout.sinistro-edit-form .form-group label {
+  display: block;
+  margin: 0 0 7px;
+  padding: 0;
+  color: #34495a;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.sinistro-form-layout.sinistro-create-form .form-group input,
+.sinistro-form-layout.sinistro-create-form .form-group select,
+.sinistro-form-layout.sinistro-create-form .form-group textarea,
+.sinistro-form-layout.sinistro-edit-form .form-group input,
+.sinistro-form-layout.sinistro-edit-form .form-group select,
+.sinistro-form-layout.sinistro-edit-form .form-group textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #cbd6de;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  box-shadow: none;
+  color: #263746;
+  font: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sinistro-form-layout.sinistro-create-form .form-group textarea,
+.sinistro-form-layout.sinistro-edit-form .form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.sinistro-form-layout.sinistro-create-form .form-group input:focus,
+.sinistro-form-layout.sinistro-create-form .form-group select:focus,
+.sinistro-form-layout.sinistro-create-form .form-group textarea:focus,
+.sinistro-form-layout.sinistro-edit-form .form-group input:focus,
+.sinistro-form-layout.sinistro-edit-form .form-group select:focus,
+.sinistro-form-layout.sinistro-edit-form .form-group textarea:focus {
+  border-color: #16834a;
+  box-shadow: 0 0 0 3px rgba(22, 131, 74, 0.12);
+}
+
+.sinistro-form-layout.sinistro-create-form .field-error,
+.sinistro-form-layout.sinistro-edit-form .field-error {
+  display: block;
+  margin-top: 5px;
+  padding: 0;
+  color: #b42318;
+  font-size: 0.82rem;
+}
+
+.sinistro-form-error {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #f1b6b2;
+  border-radius: 8px;
+  background: #fff4f2;
+  color: #a32118;
+  white-space: pre-line;
+}
+
+.sinistro-form-map {
+  min-width: 0;
+}
+
+.sinistro-form-layout.sinistro-create-form .map-wrapper {
+  width: 100%;
+  height: clamp(280px, 42vw, 390px);
+  border: 1px solid #d5e0e6;
+  border-radius: 9px;
+}
+
+.sinistro-form-layout.sinistro-create-form .coordinates-readout,
+.sinistro-form-hint {
+  margin: 10px 0 0;
+  padding: 0;
+  color: #607080;
+  font-size: 0.87rem;
+  text-align: left;
+}
+
+.sinistro-form-layout.sinistro-create-form .sinistro-form-vehicles,
+.sinistro-form-layout.sinistro-edit-form .sinistro-form-vehicles {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sinistro-form-layout.sinistro-create-form .sinistro-form-vehicles .vehicle-person-manager,
+.sinistro-form-layout.sinistro-edit-form .sinistro-form-vehicles .vehicle-person-manager {
+  margin: 0;
+}
+
+.sinistro-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 2px;
+}
+
+.sinistro-form-actions button {
+  min-width: 210px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 7px;
+  background: #0a8b43;
+  box-shadow: 0 3px 8px rgba(10, 139, 67, 0.18);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.sinistro-form-actions button:hover {
+  transform: translateY(-1px);
+  background: #08783a;
+}
+
+.edit-sinistro-container {
+  max-width: 1120px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.edit-sinistro-container .stander-sinistro-header {
+  margin-bottom: 14px;
+  padding: 8px 4px 4px;
+  background: transparent;
+}
+
+.edit-sinistro-container .stander-sinistro-header h2 {
+  padding: 0;
+  color: #123b5d;
+}
+
+@media (max-width: 800px) {
+  .sinistro-field-span-2,
+  .sinistro-field-span-4,
+  .sinistro-field-span-6,
+  .sinistro-field-span-8 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 560px) {
+  .sinistro-form-layout.sinistro-create-form,
+  .sinistro-form-layout.sinistro-edit-form {
+    gap: 14px;
+    padding: 4px 0 24px;
+  }
+
+  .sinistro-form-section {
+    padding: 18px 15px;
+    border-radius: 9px;
+  }
+
+  .sinistro-form-section-heading {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sinistro-field-span-2,
+  .sinistro-field-span-4,
+  .sinistro-field-span-6,
+  .sinistro-field-span-8,
+  .sinistro-field-span-12 {
+    grid-column: 1 / -1;
+  }
+
+  .sinistro-form-actions button {
+    width: 100%;
+  }
+
+  .edit-sinistro-container .stander-sinistro-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sinistro-form-actions button {
+    transition: none;
+  }
+}
